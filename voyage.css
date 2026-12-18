@@ -1,0 +1,186 @@
+.voy-wrap {
+  width: 100%;
+  height: 100%;
+  min-height: 350px;
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(240px, 1fr) auto;
+  gap: clamp(8px, 1.7vh, 16px);
+  color: var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+  --voy-title: "STZhongsong", "Songti SC", SimSun, serif;
+}
+.voy-wrap button {
+  min-height: 0;
+  border-radius: 3px;
+  padding: 0;
+  color: inherit;
+  line-height: 1.3;
+  -webkit-tap-highlight-color: transparent;
+}
+.voy-wrap button:focus-visible { outline: 3px solid #b9502c; outline-offset: 2px; }
+.voy-chart {
+  position: relative;
+  overflow: hidden;
+  background: #dacd98;
+  border: 1px solid #8a6c41;
+  border-radius: 3px;
+  isolation: isolate;
+}
+.voy-chart::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid #76543170;
+  box-shadow: 0 0 0 5px #eecc8a66, inset 0 0 25px #8f581620;
+  pointer-events: none;
+}
+.voy-paint { width: 100%; height: 100%; position: absolute; inset: 0; }
+.voy-bowl {
+  position: absolute;
+  width: clamp(34px, 5vw, 56px);
+  transform: translate(-50%, -69%);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 1px #17443f66) drop-shadow(0 0 8px #fff7cc);
+}
+.voy-bowl svg { width:100%; display:block; }
+.voy-boat { animation: voy-float 4.8s ease-in-out infinite; }
+.voy-playing .voy-bowl svg { animation: voy-float .58s ease-in-out infinite; }
+@keyframes voy-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+.voy-wrap .voy-site {
+  position: absolute;
+  width: 18%;
+  top: 85%;
+  height: 19%;
+  max-height: 74px;
+  transform: translate(-50%, -50%);
+  background: #fff5dadd;
+  border: 1px dashed #90663b;
+  outline: 3px solid #fff5da99;
+  box-shadow: 0 4px 8px #492f2133;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+}
+.voy-site[data-voy-slot="0"] { left: 18.24%; }
+.voy-site[data-voy-slot="1"] { left: 47.87%; }
+.voy-site[data-voy-slot="2"] { left: 77.5%; }
+.voy-site[data-voy-slot="3"] {
+  left: 90%; top: 14%;
+  width: 16%; color: #fff7d8;
+  background: #25534b;
+  border: 1px solid #c9ab69;
+  outline: 3px solid #25534b;
+}
+.voy-site small {
+  display: block;
+  font-size: clamp(11px, 1.12vw, 13px);
+  letter-spacing: .15em;
+  color: #755329;
+}
+.voy-site[data-voy-slot="3"] small { color: #ffe7ac; }
+.voy-wrap strong { font: bold clamp(15px,1.6vw,20px)/1.25 var(--voy-title); letter-spacing: .05em; }
+.voy-site.voy-placed {
+  border-style: solid;
+  outline-color: #d7b774;
+  cursor: grab;
+  touch-action: none;
+}
+.voy-site.voy-pass { background: #d8eee1; color: #1d5549; outline-color: #33806b; }
+.voy-site.voy-error { background: #ffe4c9; color: #a93622; outline-color: #b54130; }
+.voy-site[data-voy-slot="3"]:is(.voy-error, .voy-pass) small { color: inherit; }
+.voy-shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(86px,.72fr);
+  gap: clamp(6px,1vw,12px);
+}
+.voy-wrap .voy-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, .75vw, 10px);
+  border: 1px solid #ad8b52;
+  text-align: left;
+  min-height: clamp(72px, 11vh, 97px);
+  box-shadow: inset 0 0 0 3px #fff4d9, inset 0 0 0 4px #cfb07796, 0 2px 2px #79511522;
+  background: linear-gradient(120deg, #fff9e4, #f3e3bf);
+  cursor: grab;
+  touch-action: none;
+  transition: box-shadow .15s, transform .15s;
+}
+.voy-card svg { width: 21%; max-width: 42px; color: #a44831; }
+.voy-card small { display: block; margin-top: 5px; font-size: clamp(10px, 1vw, 12px); color:#6c593b; }
+.voy-card.voy-used {
+  background: #e9dfc9;
+  color: #72634e;
+  box-shadow: inset 0 0 0 3px #d3bd9566;
+  border-color: #bfb397;
+}
+.voy-card.voy-used svg { color:#88795d; }
+@media (hover:hover) {
+  .voy-card:enabled:hover { transform: translateY(-3px); }
+  .voy-site:enabled:hover, .voy-card:enabled:hover { box-shadow: 0 0 0 3px #ecc477; }
+}
+.voy-wrap :is(.voy-card, .voy-site).voy-selected,
+.voy-wrap .voy-site.voy-hover {
+  box-shadow: 0 0 0 3px #ae3d24, 0 3px 7px #572b1f40;
+  border-color: #ffe7af;
+  outline: none;
+  color: #87291c;
+  background: #ffe6ac;
+}
+.voy-site:is(.voy-selected,.voy-hover) small { color: inherit; }
+.voy-ghost {
+  pointer-events: none;
+  position: absolute;
+  z-index: 10;
+  background:#fff0cb;
+  transform: translate(-50%,-80%) rotate(-5deg);
+  padding: 8px 16px;
+  font: bold 18px/1.25 var(--voy-title);
+  color: #913221;
+  box-shadow: 0 5px 20px #54331366;
+  border: 2px solid currentColor;
+}
+.voy-choices { display: grid; grid-template-rows: 1fr auto; gap: 4px; }
+.voy-choices .voy-start {
+  color:#fff4ce;
+  background: var(--red);
+  font: bold clamp(16px,1.6vw,21px)/1.3 var(--voy-title);
+  letter-spacing: .08em;
+  box-shadow: inset 0 0 0 3px #a63628, inset 0 0 0 4px #e2ac71;
+}
+.voy-start b { font: 13px/1 sans-serif; }
+.voy-choices .voy-start:enabled:hover { filter: brightness(1.13); }
+.voy-choices .voy-reset { background: none; border: 0; padding: 4px; color:#675136; }
+.voy-reset:enabled:hover { text-decoration: underline; }
+.voy-reset:disabled { opacity: .55; }
+.voy-wrap button:disabled { cursor: default; }
+.voy-wrap.voy-playing .voy-start { background: #24584e; box-shadow: none; }
+
+@media (max-width: 760px) {
+  .voy-wrap { min-height: 402px; grid-template-rows: minmax(210px,1fr) auto; gap: 9px; }
+  .voy-shelf { grid-template-columns: 1fr 1fr; }
+  .voy-wrap .voy-card { min-height: 59px; gap: 6px; }
+  .voy-wrap .voy-choices { grid-column: 1 / -1; grid-template-columns: 2fr 1fr; grid-template-rows: 40px; }
+  .voy-wrap .voy-site { height:20%; width:26%; }
+  .voy-site[data-voy-slot="3"] { width:25%; left:84%; }
+  .voy-site small, .voy-wrap strong { letter-spacing: 0; }
+  .voy-site strong { font-size:14px; }
+  .voy-site small { font-size: 10px; }
+}
+@media (max-width: 520px) {
+  .voy-wrap { height: auto; grid-template-rows: clamp(211px,58vw,270px) auto; }
+  .voy-card svg { width: 26px; }
+  .voy-card strong { font-size: 14px; }
+  .voy-card small { margin-top:2px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .voy-wrap .voy-boat, .voy-wrap .voy-bowl svg { animation: none; }
+  .voy-card { transition:none; }
+}

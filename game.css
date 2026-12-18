@@ -1,0 +1,130 @@
+:root {
+  color-scheme: dark;
+  --ink: #272b24;
+  --panel: #262a22ee;
+  --line: #ead8a834;
+  --paper: #f6eedb;
+  --muted: #ddd3b8;
+  --accent: #e6bf72;
+  --radius: 7px;
+  --corner: clamp(12px, 2.3vw, 30px);
+  font-family: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  font-size: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+body { background: #a8b29c; color: var(--paper); }
+#game { position: relative; width: 100%; height: 100%; height: 100dvh; isolation: isolate; }
+#world { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+#world.is-dragging { cursor: grabbing; }
+#world:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.scene-title, .camera-tools, .minimap, .controls, .loading { position: absolute; z-index: 1; }
+.scene-title {
+  inset: var(--corner) auto auto var(--corner);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px 11px 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 5px 18px #25251d25;
+  pointer-events: none;
+}
+.seal {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #f0b78975;
+  border-radius: 4px;
+  background: #813f2e;
+  color: #ffe8bc;
+  font-family: "Songti SC", SimSun, serif;
+  font-size: 23px;
+  font-weight: 700;
+}
+h1 { margin: 0; font-family: "STZhongsong", "Songti SC", SimSun, serif; font-size: clamp(19px, 2.4vw, 25px); line-height: 1.17; letter-spacing: .06em; }
+#district { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+.camera-tools { top: var(--corner); right: var(--corner); display: flex; gap: 7px; }
+#game button {
+  min-height: 37px;
+  padding: 8px 12px;
+  background: var(--panel);
+  color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+#game button:hover { border-color: #edcc82a0; }
+#game button[aria-pressed="true"] { background: #edca85; color: #29271c; border-color: #f6d99d; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.minimap {
+  right: var(--corner);
+  bottom: var(--corner);
+  width: clamp(116px, 13vw, 170px);
+  padding: 9px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 5px 20px #25251d26;
+  pointer-events: none;
+}
+.minimap header { display: flex; justify-content: space-between; gap: 6px; margin: 0 1px 6px; font-size: 11px; }
+.north { color: var(--accent); }
+#map { width: 100%; height: auto; display: block; border-radius: 3px; background: #161a15; }
+#coordinates { margin: 5px 1px 0; color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+.controls {
+  left: var(--corner);
+  bottom: var(--corner);
+  max-width: calc(100% - var(--corner) * 3 - clamp(116px, 13vw, 170px));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  padding: 8px 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 11px;
+  pointer-events: none;
+}
+.controls span { white-space: nowrap; }
+kbd {
+  display: inline-block;
+  min-width: 15px;
+  margin-right: 2px;
+  padding: 2px 4px;
+  border-radius: 3px;
+  border: 1px solid #eddeb93c;
+  color: var(--paper);
+  font-family: inherit;
+  font-size: 10px;
+  text-align: center;
+}
+.loading {
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(320px, calc(100% - 36px));
+  margin: 0;
+  padding: 20px 23px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ink);
+  text-align: center;
+}
+.loading p { margin: 0 0 9px; }
+.loading progress { width: 100%; height: 4px; accent-color: var(--accent); }
+[hidden] { display: none !important; }
+
+@media (max-width: 540px) {
+  .camera-tools { flex-direction: column; align-items: flex-end; gap: 5px; }
+  #game button { min-height: 31px; padding: 5px 9px; }
+  .scene-title { padding: 8px 10px 8px 8px; gap: 8px; }
+  .seal { width: 30px; height: 30px; font-size: 19px; }
+  .controls { gap: 4px 7px; padding: 6px 7px; }
+}

@@ -1,0 +1,1064 @@
+{
+  "layout": {
+    "scene": "quanzhou-asset-layout-v1",
+    "version": 1,
+    "units": "u (estimated layout units)",
+    "origin": "block center at ground level",
+    "axes": {
+      "X": "east",
+      "Y": "north",
+      "Z": "up"
+    },
+    "pivot": "bottom center in local coordinates",
+    "sizeOrder": [
+      "local X / length",
+      "local Y / width",
+      "local Z / height"
+    ],
+    "rotationConvention": "degrees, right-handed, apply X then Y then Z; yaw 0 faces south (local -Y)",
+    "sourceImages": {
+      "south": "泉州历史街区-RPG实机场景.png",
+      "east": "泉州历史街区-RPG实机场景-东侧.png",
+      "north": "泉州历史街区-RPG实机场景-背面.png",
+      "west": "泉州历史街区-RPG实机场景-西侧.png"
+    },
+    "boxes": [
+      {
+        "id": "A01",
+        "assetId": "A01",
+        "position": [
+          0,
+          10.2,
+          0
+        ],
+        "size": [
+          19.8,
+          10.1,
+          12.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "中心主殿（燕尾脊大殿）",
+        "category": "建筑"
+      },
+      {
+        "id": "A02",
+        "assetId": "A02",
+        "position": [
+          -13,
+          11.4,
+          0
+        ],
+        "size": [
+          4.5,
+          4.5,
+          16
+        ],
+        "rotation": [
+          0,
+          0,
+          22.5
+        ],
+        "name": "西侧石塔",
+        "category": "建筑"
+      },
+      {
+        "id": "A03",
+        "assetId": "A03",
+        "position": [
+          13,
+          11.4,
+          0
+        ],
+        "size": [
+          4.5,
+          4.5,
+          16
+        ],
+        "rotation": [
+          0,
+          0,
+          22.5
+        ],
+        "name": "东侧石塔",
+        "category": "建筑"
+      },
+      {
+        "id": "A04a",
+        "assetId": "A04a",
+        "position": [
+          -12.9,
+          -7.15,
+          0
+        ],
+        "size": [
+          21,
+          2,
+          2.7
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "红砖院墙 · 南侧正立面漏窗段",
+        "category": "建筑"
+      },
+      {
+        "id": "A04a.02",
+        "assetId": "A04a",
+        "position": [
+          12.9,
+          -7.15,
+          0
+        ],
+        "size": [
+          21,
+          2,
+          2.7
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "红砖院墙 · 南侧正立面漏窗段",
+        "category": "建筑"
+      },
+      {
+        "id": "A04b",
+        "assetId": "A04b",
+        "position": [
+          -22.35,
+          6.2,
+          0
+        ],
+        "size": [
+          24.1,
+          6.5,
+          5.7
+        ],
+        "rotation": [
+          0,
+          0,
+          90
+        ],
+        "name": "红砖院墙 · 西侧沿墙廊庑瓦顶房段",
+        "category": "建筑"
+      },
+      {
+        "id": "A04b.02",
+        "assetId": "A04b",
+        "position": [
+          22.35,
+          6.2,
+          0
+        ],
+        "size": [
+          24.1,
+          6.5,
+          5.5
+        ],
+        "rotation": [
+          0,
+          0,
+          -90
+        ],
+        "name": "红砖院墙 · 西侧沿墙廊庑瓦顶房段",
+        "category": "建筑"
+      },
+      {
+        "id": "A04c",
+        "assetId": "A04c",
+        "position": [
+          0,
+          20.15,
+          0
+        ],
+        "size": [
+          50.5,
+          1.3,
+          2.4
+        ],
+        "rotation": [
+          0,
+          0,
+          180
+        ],
+        "name": "红砖院墙 · 北侧院墙段",
+        "category": "建筑"
+      },
+      {
+        "id": "A05",
+        "assetId": "A05",
+        "position": [
+          -13.65,
+          -16.4,
+          0
+        ],
+        "size": [
+          22.2,
+          8.1,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "南侧沿街红砖商铺 · 第一组",
+        "category": "建筑"
+      },
+      {
+        "id": "A05.02",
+        "assetId": "A05",
+        "position": [
+          -18.8,
+          -32.674,
+          0
+        ],
+        "size": [
+          27.4,
+          8.6,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          180
+        ],
+        "name": "南侧沿街红砖商铺 · 第一组",
+        "category": "建筑"
+      },
+      {
+        "id": "A05b",
+        "assetId": "A05b",
+        "position": [
+          11.25,
+          -16.55,
+          0
+        ],
+        "size": [
+          17.5,
+          8,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "南侧沿街红砖商铺 · 第二组",
+        "category": "建筑"
+      },
+      {
+        "id": "A05b.02",
+        "assetId": "A05b",
+        "position": [
+          18.5,
+          -32.683,
+          0
+        ],
+        "size": [
+          26.82,
+          8.6,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          180
+        ],
+        "name": "南侧沿街红砖商铺 · 第二组",
+        "category": "建筑"
+      },
+      {
+        "id": "A06",
+        "assetId": "A06",
+        "position": [
+          -13.55,
+          32.653,
+          0
+        ],
+        "size": [
+          27,
+          8.6,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "北侧沿街红砖商铺 · 第一组",
+        "category": "建筑"
+      },
+      {
+        "id": "A06b",
+        "assetId": "A06b",
+        "position": [
+          13.55,
+          32.732,
+          0
+        ],
+        "size": [
+          27,
+          8.6,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "北侧沿街红砖商铺 · 第二组",
+        "category": "建筑"
+      },
+      {
+        "id": "A07",
+        "assetId": "A07",
+        "position": [
+          -37.984,
+          -10.55,
+          0
+        ],
+        "size": [
+          20,
+          8.6,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          90
+        ],
+        "name": "西侧沿街红砖商铺 · 第一组",
+        "category": "建筑"
+      },
+      {
+        "id": "A07b",
+        "assetId": "A07b",
+        "position": [
+          -38.112,
+          11.6,
+          0
+        ],
+        "size": [
+          23,
+          8.6,
+          8
+        ],
+        "rotation": [
+          0,
+          0,
+          90
+        ],
+        "name": "西侧沿街红砖商铺 · 第二组",
+        "category": "建筑"
+      },
+      {
+        "id": "A08",
+        "assetId": "A08",
+        "position": [
+          37.992,
+          0.6,
+          0
+        ],
+        "size": [
+          43,
+          8.6,
+          5
+        ],
+        "rotation": [
+          0,
+          0,
+          -90
+        ],
+        "name": "东侧白色南洋骑楼 · 一层拱廊层",
+        "category": "建筑"
+      },
+      {
+        "id": "A08b",
+        "assetId": "A08b",
+        "position": [
+          38.029,
+          0.6,
+          5
+        ],
+        "size": [
+          43,
+          8.6,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          -90
+        ],
+        "name": "东侧白色南洋骑楼 · 二层花箱阳台层",
+        "category": "建筑"
+      },
+      {
+        "id": "A09",
+        "assetId": "A09",
+        "position": [
+          23.3,
+          -18.4,
+          0
+        ],
+        "size": [
+          5,
+          5,
+          17.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "白色西式钟楼",
+        "category": "建筑"
+      },
+      {
+        "id": "A10",
+        "assetId": "A10",
+        "position": [
+          0,
+          -7.1,
+          0
+        ],
+        "size": [
+          5,
+          3.3,
+          4.3
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "红色牌坊小门楼",
+        "category": "建筑"
+      },
+      {
+        "id": "B01",
+        "assetId": "B01",
+        "position": [
+          -11,
+          0.515,
+          0
+        ],
+        "size": [
+          14,
+          12,
+          12
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "中心大榕树",
+        "category": "植物"
+      },
+      {
+        "id": "B02",
+        "assetId": "B02",
+        "position": [
+          14.9,
+          -3.1,
+          0
+        ],
+        "size": [
+          7.5,
+          6.7,
+          7
+        ],
+        "rotation": [
+          0,
+          0,
+          -10
+        ],
+        "name": "粉花树",
+        "category": "植物"
+      },
+      {
+        "id": "B03",
+        "assetId": "B03",
+        "position": [
+          -17.2,
+          15.7,
+          0
+        ],
+        "size": [
+          4.4,
+          5.8,
+          5.1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "院内阔叶绿树组",
+        "category": "植物"
+      },
+      {
+        "id": "B03.02",
+        "assetId": "B03",
+        "position": [
+          17.1,
+          15.7,
+          0
+        ],
+        "size": [
+          5,
+          6.5,
+          6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "院内阔叶绿树组",
+        "category": "植物"
+      },
+      {
+        "id": "B03.03",
+        "assetId": "B03",
+        "position": [
+          11.4,
+          1.7,
+          0
+        ],
+        "size": [
+          5,
+          4,
+          5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "院内阔叶绿树组",
+        "category": "植物"
+      },
+      {
+        "id": "B04",
+        "assetId": "B04",
+        "position": [
+          34.35,
+          -10.6,
+          5
+        ],
+        "size": [
+          5.3,
+          0.7,
+          1.1
+        ],
+        "rotation": [
+          0,
+          0,
+          -90
+        ],
+        "name": "围墙花箱与攀援花卉",
+        "category": "植物"
+      },
+      {
+        "id": "B04.02",
+        "assetId": "B04",
+        "position": [
+          34.35,
+          4.9,
+          5
+        ],
+        "size": [
+          5.9,
+          0.7,
+          1.15
+        ],
+        "rotation": [
+          0,
+          0,
+          -90
+        ],
+        "name": "围墙花箱与攀援花卉",
+        "category": "植物"
+      },
+      {
+        "id": "B04.03",
+        "assetId": "B04",
+        "position": [
+          34.35,
+          15.1,
+          5
+        ],
+        "size": [
+          4.6,
+          0.7,
+          1.1
+        ],
+        "rotation": [
+          0,
+          0,
+          -90
+        ],
+        "name": "围墙花箱与攀援花卉",
+        "category": "植物"
+      },
+      {
+        "id": "B05",
+        "assetId": "B05",
+        "position": [
+          -4.1,
+          -19.95,
+          0
+        ],
+        "size": [
+          2.3,
+          1.2,
+          1.5
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "盆栽花盆组合",
+        "category": "植物"
+      },
+      {
+        "id": "B05.02",
+        "assetId": "B05",
+        "position": [
+          16.8,
+          -20.1,
+          0
+        ],
+        "size": [
+          3.2,
+          1.3,
+          1.6
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "盆栽花盆组合",
+        "category": "植物"
+      },
+      {
+        "id": "B05.03",
+        "assetId": "B05",
+        "position": [
+          -3.85,
+          -8.8,
+          0
+        ],
+        "size": [
+          2.2,
+          0.9,
+          1.2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "盆栽花盆组合",
+        "category": "植物"
+      },
+      {
+        "id": "C01",
+        "assetId": "C01",
+        "position": [
+          -2.9,
+          2.4,
+          0
+        ],
+        "size": [
+          0.95,
+          0.95,
+          2.15
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "六角石灯笼",
+        "category": "摆件"
+      },
+      {
+        "id": "C02",
+        "assetId": "C02",
+        "position": [
+          0,
+          1.2,
+          0
+        ],
+        "size": [
+          1.75,
+          1.75,
+          1.85
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "青铜香炉 / 鼎",
+        "category": "摆件"
+      },
+      {
+        "id": "C03",
+        "assetId": "C03",
+        "position": [
+          0,
+          4.97,
+          3.45
+        ],
+        "size": [
+          13,
+          0.55,
+          0.85
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "檐下红灯笼串",
+        "category": "摆件"
+      },
+      {
+        "id": "C03.02",
+        "assetId": "C03",
+        "position": [
+          -13.3,
+          -20.2,
+          2.9
+        ],
+        "size": [
+          8,
+          0.62,
+          0.85
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "檐下红灯笼串",
+        "category": "摆件"
+      },
+      {
+        "id": "C03.03",
+        "assetId": "C03",
+        "position": [
+          11.2,
+          -20.32,
+          2.85
+        ],
+        "size": [
+          6.6,
+          0.6,
+          0.85
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "檐下红灯笼串",
+        "category": "摆件"
+      },
+      {
+        "id": "C04",
+        "assetId": "C04",
+        "position": [
+          -32.8,
+          -18.35,
+          0
+        ],
+        "size": [
+          4.1,
+          3.45,
+          3.75
+        ],
+        "rotation": [
+          0,
+          0,
+          75
+        ],
+        "name": "街边小吃摊（带伞）",
+        "category": "摆件"
+      },
+      {
+        "id": "C05",
+        "assetId": "C05",
+        "position": [
+          -6.8,
+          -20.65,
+          0
+        ],
+        "size": [
+          2.05,
+          0.95,
+          1.45
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "陶罐水缸组",
+        "category": "摆件"
+      },
+      {
+        "id": "C06",
+        "assetId": "C06",
+        "position": [
+          -10.9,
+          -6,
+          0
+        ],
+        "size": [
+          2.8,
+          1.95,
+          1
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "石桌石凳",
+        "category": "摆件"
+      },
+      {
+        "id": "D01",
+        "assetId": "D01",
+        "position": [
+          -29.75,
+          4.3,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          2
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "挑担斗笠小贩",
+        "category": "人物"
+      },
+      {
+        "id": "D02",
+        "assetId": "D02",
+        "position": [
+          16.35,
+          -23.3,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          2
+        ],
+        "rotation": [
+          0,
+          0,
+          -90
+        ],
+        "name": "打伞古装女子",
+        "category": "人物"
+      },
+      {
+        "id": "D03",
+        "assetId": "D03",
+        "position": [
+          31.1,
+          -10.7,
+          0
+        ],
+        "size": [
+          1.48,
+          1.3,
+          2.9
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "戴斗笠背包行人",
+        "category": "人物"
+      },
+      {
+        "id": "D04",
+        "assetId": "D04",
+        "position": [
+          -12.7,
+          24.25,
+          0
+        ],
+        "size": [
+          1.45,
+          1.15,
+          2.45
+        ],
+        "rotation": [
+          0,
+          0,
+          90
+        ],
+        "name": "黄衣奔跑孩童",
+        "category": "人物"
+      },
+      {
+        "id": "D05",
+        "assetId": "D05",
+        "position": [
+          4.35,
+          2.05,
+          0
+        ],
+        "size": [
+          1.3,
+          1.18,
+          2.9
+        ],
+        "rotation": [
+          0,
+          0,
+          -60
+        ],
+        "name": "华服站立男子",
+        "category": "人物"
+      },
+      {
+        "id": "D06",
+        "assetId": "D06",
+        "position": [
+          -15.3,
+          -23,
+          0
+        ],
+        "size": [
+          1,
+          1,
+          2
+        ],
+        "rotation": [
+          0,
+          0,
+          90
+        ],
+        "name": "提篮 / 背篓行人",
+        "category": "人物"
+      },
+      {
+        "id": "E01",
+        "assetId": "E01",
+        "position": [
+          0,
+          0,
+          -0.16
+        ],
+        "size": [
+          84.6,
+          74,
+          0.16
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "name": "石板路地面",
+        "category": "地面"
+      }
+    ]
+  },
+  "models": {
+    "A01": "./assets/A01.glb",
+    "A02": "./assets/A02.glb",
+    "A03": "./assets/A03.glb",
+    "A04a": "./assets/A04a.glb",
+    "A04b": null,
+    "A04c": null,
+    "A05": "./assets/A05.glb",
+    "A05b": "./assets/A05b.glb",
+    "A06": null,
+    "A06b": null,
+    "A07": null,
+    "A07b": null,
+    "A08": null,
+    "A08b": null,
+    "A09": "./assets/A09.glb",
+    "A10": "./assets/A10.glb",
+    "B01": "./assets/B01.glb",
+    "B02": "./assets/B02.glb",
+    "B03": "./assets/B03.glb",
+    "C01": "./assets/C01.glb",
+    "C02": "./assets/C02.glb",
+    "C03": "./assets/C03.glb",
+    "C04": "./assets/C04.glb",
+    "C06": "./assets/C06.glb",
+    "D01": "./assets/D01.glb",
+    "D02": "./assets/D02.glb",
+    "D03": "./assets/D03.glb",
+    "D04": "./assets/D04.glb",
+    "D05": "./assets/D05.glb",
+    "D06": "./assets/D06.glb"
+  },
+  "sizeOverrides": {
+    "C01": [
+      0.8,
+      0.8,
+      1.8
+    ],
+    "D01": [
+      2.2534,
+      1.4346,
+      2.5
+    ],
+    "D02": [
+      2.188,
+      2.0045,
+      3.05
+    ],
+    "D03": [
+      1.5438,
+      1.5011,
+      2.55
+    ],
+    "D04": [
+      1.2168,
+      1.0501,
+      2
+    ],
+    "D05": [
+      1.1338,
+      0.8974,
+      2.55
+    ],
+    "D06": [
+      1.4935,
+      1.1921,
+      2.35
+    ]
+  },
+  "ground": "./assets/paving.webp"
+}

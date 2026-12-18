@@ -1,0 +1,16 @@
+{
+  "name": "citong-quest",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild game.js --bundle --format=iife --minify --target=chrome110,firefox115,safari16 --legal-comments=eof --outfile=game.bundle.js",
+    "offline": "node package-offline.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

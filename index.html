@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>刺桐寻迹 · 一只碗的出海路 v1.0</title>
+  <link rel="stylesheet" href="./game.css">
+  <link rel="stylesheet" href="./quest.css">
+  <link rel="stylesheet" href="./dialogue.css">
+  <link rel="stylesheet" href="./towers.css">
+  <link rel="stylesheet" href="./ceramics.css">
+  <link rel="stylesheet" href="./voyage.css">
+  <!-- offline-assets -->
+  <script defer src="./game.bundle.js"></script>
+</head>
+<body>
+  <main id="game" aria-label="泉州历史街区游戏场景">
+    <canvas id="world" tabindex="0" aria-label="街区视口，按方向键移动，拖动鼠标转动视角" aria-describedby="controls"></canvas>
+
+    <header class="scene-title">
+      <span class="seal" aria-hidden="true">泉</span>
+      <div>
+        <h1>刺桐寻迹</h1>
+        <p id="district">南街 · 街口</p>
+      </div>
+    </header>
+
+    <div class="camera-tools" role="group" aria-label="视角、角色位置与寻迹工具">
+      <button id="overview" type="button" aria-pressed="false">街区总览</button>
+      <button id="first-person" type="button" aria-pressed="false" aria-keyshortcuts="F" title="切换第一人称（F）">第一人称</button>
+      <button id="reset" type="button" title="回到街口（R）">回到街口</button>
+      <button id="notebook" type="button" disabled title="展签和手记（J）" aria-keyshortcuts="J">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 3v18M3 7h4M3 12h4M3 17h4M11 7h5M11 10h4"/></svg>手记
+      </button>
+      <button id="compass" type="button" disabled aria-pressed="false" aria-keyshortcuts="C" title="打开或收起指南针（C）">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(32 12 12)">
+          <path d="M12 1 21 18 12 14 3 18Z" fill="currentColor" fill-opacity=".2"/>
+          <path d="M12 1 12 14 3 18Z" fill="currentColor"/><path d="M6 21.5 12 18.5 18 21.5"/>
+        </g></svg>指南针
+      </button>
+    </div>
+    <div id="compass-tip" role="status" hidden></div>
+    <button type="button" id="interact" hidden>
+      <kbd>E</kbd><span><small id="near-name" hidden></small><span id="interaction-action"></span></span>
+    </button>
+    <button type="button" id="lights-skip" hidden>街灯次第亮起　·　查看展签 ›</button>
+    <button type="button" id="talk" aria-keyshortcuts="T" hidden><kbd>T</kbd> <span></span></button>
+
+    <aside class="minimap" aria-label="街区小地图">
+      <header><span>街区图</span><span class="north">↑ 北</span></header>
+      <canvas id="map" width="304" height="262" aria-label="北向上的街区小地图，圆点标记角色位置"></canvas>
+      <div id="coordinates">X 0.0　Y −26.0</div>
+    </aside>
+
+    <footer id="controls" class="controls" aria-label="操作说明">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</span>
+      <span><kbd>⇧ Shift</kbd> 加速</span>
+      <span><kbd>鼠标拖动</kbd> 转视角</span>
+      <span id="orbit-zoom"><kbd>滚轮</kbd> 缩放</span>
+      <span><kbd>T</kbd> 交谈</span>
+    </footer>
+
+    <div id="loading" class="loading" role="status" aria-live="polite">
+      <p id="loading-text">正在载入泉州街区…</p>
+      <progress id="progress" value="0" max="1" aria-label="场景加载进度"></progress>
+    </div>
+    <noscript><p class="loading">请启用 JavaScript 后打开场景。</p></noscript>
+  </main>
+  <dialog id="conversation" aria-labelledby="speaker-name" aria-describedby="speech">
+    <header>
+      <span id="speaker-mark" aria-hidden="true"></span>
+      <h2 id="speaker-name"></h2><span id="speaker-role"></span>
+      <button id="leave" type="button">道别 <kbd>Esc</kbd></button>
+    </header>
+    <section aria-live="polite">
+      <p id="my-question" hidden></p>
+      <p id="speech"></p>
+    </section>
+    <div id="responses" role="group" aria-label="选择想问的话"></div>
+  </dialog>
+  <dialog id="quest" aria-labelledby="quest-title">
+    <header class="q-head">
+      <span id="quest-part"></span><h2 id="quest-title"></h2>
+      <button id="q-notes" type="button">查阅手记</button>
+      <button id="q-close" type="button" aria-keyshortcuts="Escape" title="收起并保留进度（Esc）">收起 <span>Esc</span></button>
+    </header>
+    <div id="q-board"></div>
+    <footer id="q-hint" role="status"></footer>
+  </dialog>
+</body>
+</html>
