@@ -1,0 +1,9 @@
+{
+  "name":"citong-night-tide","version":"2.7.0-alpha.1","private":true,"type":"module",
+  "scripts":{
+    "build":"esbuild main.mjs --bundle --format=iife --target=chrome110,firefox115,safari16 --minify --legal-comments=eof --outfile=night.js && node pack.mjs",
+    "test":"node --test quest.test.mjs story.test.mjs"
+  },
+  "dependencies":{"three":"0.187.0"},
+  "devDependencies":{"esbuild":"0.28.2"}
+}

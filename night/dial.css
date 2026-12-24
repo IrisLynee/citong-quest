@@ -1,0 +1,125 @@
+/* The etched dial uses a square viewBox and percentage-positioned HTML controls.
+   Keep modal styles scoped so the field journal and HUD remain unchanged. */
+#dial{
+  --dg:#f6d59c;--di:#182c2a;--ds:#adcdba;--de:#bb9360;
+  width:min(96vw,970px);max-width:none;max-height:94dvh;padding:0;
+  color:#fff6df;outline:1px solid #c29b627d;outline-offset:4px;
+  background:linear-gradient(125deg,#132828,#152e2d 56%,#0e2023);
+  border:1px solid var(--de);box-shadow:0 28px 120px #000b;
+  overscroll-behavior:contain;overflow:auto;
+}
+#dial[open]{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(348px,1fr)}
+#dial::backdrop{background:#071312ab;backdrop-filter:blur(5px)}
+#dial svg{display:block;fill:none;stroke:none;stroke-width:1;filter:none;width:100%;height:100%}
+#dial button{outline-offset:2px;outline-color:var(--dg)}
+#dial .cd-plate{
+  display:grid;align-content:center;justify-items:center;gap:5px;
+  background:radial-gradient(ellipse at 35% 34%,#67503c,#2f3529 30%,#151d1c 62%,#0b171a 89%);
+  border-right:1px solid #af946447;padding:13px 12px 19px;
+}
+#dial .cd-disc{
+  width:min(100%,max(318px,81dvh));aspect-ratio:1;position:relative;container-type:inline-size;
+  touch-action:none;cursor:grab;filter:drop-shadow(0 10px 12px #0008);
+}
+#dial .cd-disc>svg{position:absolute;inset:0;pointer-events:none}
+#dial .cd-hour{
+  position:absolute;display:grid;place-items:center;padding:0;transform:translate(-50%,-50%);
+  font:bold clamp(14px,4.45cqw,24px) var(--song,serif);color:#f2d199;
+  width:7.6%;aspect-ratio:1;border-radius:50%;border:1px solid transparent;text-shadow:0 2px 1px #021518;
+}
+#dial .cd-hour:hover{background:#ffe9b51a;border-color:#f1bd6f79}
+#dial .cd-hour[aria-pressed=true]{
+  background:radial-gradient(ellipse at 35% 30%,#fff2af,#e3ae54 73%);color:#3e2a1d;
+  border-color:#fff8c1;outline:1px solid #ffd297;outline-offset:2px;text-shadow:none;
+  box-shadow:0 0 22px #ffd98a83;cursor:grab;
+}
+#dial .cd-hour:focus-visible{outline:2px dashed #fff;outline-offset:5px}
+#dial .cd-slot{
+  position:absolute;transform:translateX(-50%);top:28.08%;width:30%;height:32.7%;
+  border:1px solid transparent;padding:0;display:flex;align-items:flex-end;justify-content:center;
+  gap:4px;transition:border-color .13s,box-shadow .15s;
+}
+#dial .cd-slot.cd-full{cursor:grab}
+#dial .cd-slot.cd-aim,#dial .cd-slot:hover{border-color:#ffca77;box-shadow:inset 0 0 14px #ffdd9330}
+#dial .cd-slot.cd-hover{background:#edd7882b;outline:2px solid #ffda90;box-shadow:0 0 24px #ffda904f}
+#dial .cd-slot span{
+  display:block;color:#f1d6a7;line-height:1.1;font-size:clamp(12px,3.46cqw,19px);
+  font-weight:700;margin-bottom:10.3%;pointer-events:none;white-space:nowrap;
+}
+#dial .cd-slot.cd-full span{color:#44321d}
+#dial .cd-drag,#dial .cd-drag button{cursor:grabbing}
+#dial .cd-point.cd-lit{fill:#fcf6be;stroke:#306b55;stroke-width:3;filter:drop-shadow(0 0 4px #ffe093)}
+#dial .cd-reveal{opacity:0;transition:opacity .48s}
+#dial.cd-solved .cd-reveal{opacity:1}
+#dial.cd-solved :is(.cd-disc,.cd-disc button,.cd-rubbings button){cursor:default}
+#dial .cd-knob{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  font:14px/1.5 system-ui,sans-serif;letter-spacing:.04em;color:#f3d9a9;
+}
+#dial .cd-knob button{
+  display:grid;place-items:center;border:1px solid #d9b57380;
+  font:24px/1 Georgia,serif;padding:0 0 4px;width:35px;height:31px;
+}
+#dial .cd-knob button:hover{background:#ffdf8e1c}
+#dial .cd-journal{
+  display:flex;justify-content:center;flex-direction:column;position:relative;
+  padding:clamp(21px,3.3vw,37px) clamp(19px,2.7vw,33px);
+}
+#dial .cd-index{font:13px/1.5 var(--song,serif);color:var(--dg);letter-spacing:.18em}
+#dial .cd-x{position:absolute;top:14px;right:16px;padding:3px 10px;font:27px/1.2 var(--song,serif)}
+#dial h2{margin:9px 0;font-size:clamp(25px,2.4vw,33px);letter-spacing:.15em}
+#dial .cd-intro,#dial .cd-progress{margin:0;font:15px/1.7 system-ui,sans-serif}
+#dial .cd-intro{color:#e0d6c3}
+#dial .cd-rubbings{display:grid;gap:12px;margin:19px 0 17px}
+#dial .cd-rubbings button{
+  min-width:0;display:flex;align-items:center;gap:12px;touch-action:none;cursor:grab;
+  color:#3f3126;text-align:left;line-height:1.72;font-size:15px;
+  border:1px solid #ecce93;padding:10px 11px;box-shadow:inset 0 0 12px #78411030,0 4px 6px #07181b56;
+  background:repeating-linear-gradient(4deg,#78491505 0 1px,transparent 1px 5px),linear-gradient(96deg,#d3ac72,#edcf9b 32%,#edcf9e);
+}
+#dial .cd-rubbings button:hover{border-color:#fff4c4;background-color:#ffde83}
+#dial .cd-rubbings button[aria-pressed=true]{
+  outline:2px solid #f2d696;outline-offset:3px;background:linear-gradient(90deg,#eac383,#ffe5ac 70%);
+}
+#dial .cd-rubbings svg{flex:none;width:41px;height:41px;stroke:#733927;stroke-width:1.65}
+#dial .cd-rubbings b{font-size:17px;letter-spacing:.11em}
+#dial .cd-rubbings small{color:#5b3a29;margin-left:12px;white-space:nowrap;font-size:12px}
+#dial .cd-progress{min-height:4.35em;border-top:1px solid #e6b36342;color:var(--ds);padding-top:12px}
+#dial.cd-solved .cd-progress{color:#f8d893}
+#dial .cd-actions{display:flex;justify-content:flex-end;gap:11px;margin-top:14px}
+#dial .cd-actions button{padding:10px 16px;font:bold 15px var(--song,serif);letter-spacing:.08em;min-width:105px;border:1px solid #e4bc754f}
+#dial #dialDone{color:#1d3027;background:var(--dg)}
+#dial #dialDone:hover{background:#ffebb2}
+#dial .cd-actions button:disabled{opacity:.45;cursor:default}
+#dial .cd-ghost{
+  position:absolute;z-index:5;transform:translate(-50%,-68%) rotate(-6deg);background:#f7d399;
+  color:#5e3524;pointer-events:none;padding:12px 21px;box-shadow:0 6px 16px #1b101096;
+  border:1px solid #ffedba;font:bold 18px var(--song,serif);
+}
+@media (max-height:630px) and (min-width:731px){
+  #dial .cd-plate{padding:6px 10px 10px}
+  #dial .cd-disc{width:min(100%,max(310px,78dvh))}
+  #dial .cd-journal{padding:16px 22px}
+  #dial .cd-rubbings{gap:8px;margin:12px 0}
+  #dial .cd-rubbings button{padding:6px 9px}
+  #dial .cd-actions{margin-top:5px}
+  #dial h2{font-size:24px;margin:4px 0}
+}
+@media (max-width:730px){
+  #dial[open]{display:block;max-width:500px}
+  #dial .cd-plate{padding:4px 0 8px}
+  #dial .cd-disc{width:min(100%,max(296px,45dvh))}
+  #dial .cd-journal{position:static;padding:14px 17px}
+  #dial .cd-x{top:3px;right:1px}
+  #dial .cd-index{display:none}
+  #dial h2{font-size:21px;margin:0 0 5px}
+  #dial .cd-intro,#dial .cd-progress{font-size:13px}
+  #dial .cd-progress{min-height:0;padding-top:6px}
+  #dial .cd-rubbings{gap:8px;margin:9px 0}
+  #dial .cd-rubbings button{font-size:14px;padding:5px 8px}
+  #dial .cd-rubbings b{font-size:15px}
+  #dial .cd-actions{margin-top:9px}
+}
+@media (prefers-reduced-motion:reduce){
+  #dial *{transition:none!important}
+}

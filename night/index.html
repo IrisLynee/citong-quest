@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>刺桐夜渡 · 一箱碎瓷 ｜ 2.7</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="dial.css">
+<link rel="stylesheet" href="tail.css">
+<script defer src="night.js"></script>
+</head>
+<body>
+<canvas id="world" aria-label="刺桐夜渡第三人称江湖场景" tabindex="0"></canvas>
+<div id="shade"></div><div id="flash"></div>
+<section id="entry" hidden>
+  <div class="volume">
+    <div class="overline">泉州　·　海丝江湖　 <i>贰柒</i></div>
+    <h1>刺桐夜渡</h1>
+    <p>泉州南市　·　白鹭号船工案</p>
+    <button id="continue" hidden>继续行程 <span></span></button>
+    <button id="begin"><b>壹</b>潮生卷 <small>听笛　·　问剑</small></button>
+    <button id="second"><b>贰</b>双塔残影 <small>登塔　·　解晷</small></button>
+    <button id="third"><b>叁</b>雨巷寻踪 <small>潜踪　·　验印</small></button>
+    <button id="fourth"><b>肆</b>许棠回城 <small>接船　·　访人</small></button>
+    <button id="fifth"><b>伍</b>一箱碎瓷 <small>室内调查　·　新章</small></button>
+    <div class="entryfoot"><button id="readFiles">读取存档</button><span>可直接选章　/　2.7</span></div>
+  </div>
+</section>
+<dialog id="journal"></dialog>
+<main id="hud">
+  <header>
+    <div id="crest">渡</div>
+    <div><h1>刺桐夜渡</h1><div id="chapter"></div></div>
+  </header>
+  <section id="wind"><div id="bearings"></div><div id="north">◇</div><div id="region">泉州 · 南市</div></section>
+  <nav>
+    <button id="season" title="切换天色（T）"><svg viewBox="0 0 28 28"><path d="M3 19h22M5 23h12m-9-4a6 6 0 1 1 12 0M14 4v3M5 8l2 2m16-2-2 2M1 14h3m20 0h3"/></svg><span>斜阳</span><kbd>T</kbd></button>
+    <button id="exitRoom" title="走出房间">回到街上 <kbd>G</kbd></button>
+    <button id="atlas" title="游览舆图（G）"><svg viewBox="0 0 28 28"><path d="m3 6 7-3 8 3 7-3v19l-7 3-8-3-7 3zM10 3v19m8-16v19"/></svg>舆图 <kbd>G</kbd></button>
+    <button id="sound" title="声音（M）" aria-label="声音" aria-pressed="true"><svg viewBox="0 0 28 28"><path d="M4 11h4l6-5v16l-6-5H4zM18 10q4 4 0 8M21 6q8 8 0 16"/></svg></button>
+    <button id="book" title="行旅手记与操作说明（Tab）"><svg viewBox="0 0 28 28"><path d="M6 21V6q0-3 4-2h12v17H9a2 2 0 1 0 0 4h13M9 4v17M13 9h5m-5 4h4"/></svg>手记 <kbd>Tab</kbd></button>
+  </nav>
+  <aside id="task"><span id="goal"></span><small id="detail"></small></aside>
+  <div id="target"><div class="diamond"></div><span></span></div>
+  <div id="enemy" hidden><div>沉　舟　客</div><div class="meter"><i id="enemy-hp"></i></div><small id="tell"></small></div>
+  <div id="vitals">
+    <div id="sword"><svg viewBox="0 0 52 52"><path d="M22 28 42 9l-2 6-17 16zm-6-5 12 13M21 29 10 41m-3-1 5 4M15 32l4 4"/></svg></div>
+    <div><div id="name">行客 <span>·</span> 无涯</div><div class="meter"><i id="life"></i></div><div class="meter breath"><i id="energy"></i></div></div>
+  </div>
+  <div id="help"><kbd>WASD</kbd> 移动 <b>·</b> 拖动转向 <b>·</b> <kbd>Shift</kbd> 疾行</div>
+  <div id="skills">
+    <div id="rope"><svg viewBox="0 0 40 40"><path d="m8 8 8-3 9 2 9 9-7 11-6-2-2-6-9-1-5 8 3 7 7 1 4-5-3-4-5 2M16 5l3 14m6-12-6 12 15-3"/></svg>飞索 <kbd>R</kbd></div>
+    <div id="jump"><svg viewBox="0 0 40 40"><path d="M6 28 Q18 14 33 7L24 17l6-1-9 6h5c-3 4-8 5-12 5l-5 6m-3-5 16-10M5 36l9-2"/></svg>踏风 <kbd>空格</kbd></div>
+    <div id="vault"><svg viewBox="0 0 40 40"><path d="M4 27 20 9l16 18-16-9zm6 4 10-7 10 7-10-3z"/></svg>闪避 <kbd>Q</kbd></div>
+    <div id="parry"><svg viewBox="0 0 40 40"><path d="M20 4 33 9l-2 16-11 10L9 25 7 9zM20 9v20m-7-13 7 4 7-4"/></svg>格挡 <kbd>K</kbd></div>
+    <div id="cut"><svg viewBox="0 0 40 40"><path d="m14 23 19-18-1 6-16 15M9 18l13 13m-9-7-8 9 2 2 9-9M7 14q-3-7 9-9m12 29q8-5 7-10"/></svg>出剑 <kbd>J</kbd></div>
+  </div>
+  <div id="feedback" role="status"></div>
+  <div id="hookSpot" hidden>R</div>
+  <div id="motion" hidden></div>
+  <div id="saved" hidden>已存档</div><div id="nameTag" hidden></div>
+  <button id="act" hidden><kbd>E</kbd><span></span></button>
+</main>
+<dialog id="panel">
+  <span id="mark">潮</span><div id="kicker"></div><h2></h2>
+  <article></article><footer><button id="other" hidden></button><button id="resume"></button></footer>
+</dialog>
+<dialog id="map">
+  <div id="chart"></div>
+  <section>
+    <button id="mapClose" aria-label="关闭舆图">×</button>
+    <div class="mapLabel">泉州府　/　游赏图</div>
+    <h2>刺桐城</h2>
+    <p id="progress"></p>
+    <div id="choices"></div>
+    <div id="note"></div>
+    <div id="mapActions"><button id="track">标记方向</button><button id="arrive">移步附近</button></div>
+    <button id="returnQuest">回到主线指引</button>
+  </section>
+</dialog>
+<div id="loading"><div>刺桐夜渡</div><p id="status">暮潮将至，正在点灯…</p></div>
+<noscript>请启用 JavaScript 并使用支持 WebGL 2 的浏览器。</noscript>
+</body>
+</html>
